@@ -1,11 +1,11 @@
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { useRewardedAd } from 'react-native-google-mobile-ads';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAds } from '../ads/AdsProvider';
 import { Banner } from '../ads/Banner';
 import { AD_UNITS, STATS_UNLOCK_HOURS } from '../ads/config';
+import { adsSupported, useRewardedAd } from '../ads/gma';
 import { BarChart } from '../components/BarChart';
 import { LockIcon } from '../components/Icons';
 import { lastNDays, parseKey, shortWeekday } from '../lib/dates';
@@ -115,7 +115,12 @@ export default function HistoryScreen() {
               <Text style={styles.lockedText}>
                 See your 30-day chart, monthly average and best day.
               </Text>
-              {rewarded.status === 'loaded' ? (
+              {!adsSupported ? (
+                // Expo Go has no AdMob; let the 30-day view be previewed without an ad.
+                <Pressable onPress={() => unlockStats(STATS_UNLOCK_HOURS)} style={[styles.unlockBtn, styles.unlockBtnGhost]}>
+                  <Text style={[styles.unlockText, { color: colors.primaryDark }]}>Ads are off in Expo Go — tap to preview</Text>
+                </Pressable>
+              ) : rewarded.status === 'loaded' ? (
                 <Pressable onPress={() => rewarded.show()} style={styles.unlockBtn}>
                   <Text style={styles.unlockText}>Watch a short ad to unlock for {STATS_UNLOCK_HOURS}h</Text>
                 </Pressable>

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
 import { colors } from '../theme';
 import { useAds } from './AdsProvider';
 import { AD_UNITS } from './config';
+import { gma } from './gma';
 
 /**
  * Anchored adaptive banner. It sits in its own strip above the tab bar,
@@ -12,7 +12,8 @@ import { AD_UNITS } from './config';
 export function Banner() {
   const { ready } = useAds();
   const [failed, setFailed] = useState(false);
-  if (!ready || failed) return null;
+  if (!gma || !ready || failed) return null;
+  const { BannerAd, BannerAdSize } = gma;
   return (
     <View style={styles.wrap}>
       <BannerAd

@@ -1,5 +1,3 @@
-import { TestIds } from 'react-native-google-mobile-ads';
-
 /**
  * Paste your real AdMob ad unit IDs here (AdMob → Apps → Sippy → Ad units).
  * While they are empty, or while running a development build, Google's test
@@ -11,14 +9,21 @@ const PRODUCTION_UNITS = {
   rewarded: '',
 };
 
+/** Google's official Android test ad units. */
+const TEST_UNITS = {
+  banner: 'ca-app-pub-3940256099942544/9214589741',
+  interstitial: 'ca-app-pub-3940256099942544/1033173712',
+  rewarded: 'ca-app-pub-3940256099942544/5224354917',
+};
+
 function pick(real: string, test: string): string {
   return __DEV__ || !real ? test : real;
 }
 
 export const AD_UNITS = {
-  banner: pick(PRODUCTION_UNITS.banner, TestIds.ADAPTIVE_BANNER),
-  interstitial: pick(PRODUCTION_UNITS.interstitial, TestIds.INTERSTITIAL),
-  rewarded: pick(PRODUCTION_UNITS.rewarded, TestIds.REWARDED),
+  banner: pick(PRODUCTION_UNITS.banner, TEST_UNITS.banner),
+  interstitial: pick(PRODUCTION_UNITS.interstitial, TEST_UNITS.interstitial),
+  rewarded: pick(PRODUCTION_UNITS.rewarded, TEST_UNITS.rewarded),
 };
 
 /** Policy-safe pacing for full-screen ads. */

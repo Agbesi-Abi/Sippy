@@ -1,10 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import mobileAds, {
-  AdsConsent,
-  AdsConsentPrivacyOptionsRequirementStatus,
-  MaxAdContentRating,
-  useInterstitialAd,
-} from 'react-native-google-mobile-ads';
+import { gma, useInterstitialAd } from './gma';
 import { AD_UNITS, INTERSTITIAL_GRACE_MS, INTERSTITIAL_MIN_GAP_MS } from './config';
 
 type Ads = {
@@ -28,6 +23,8 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
   // 1) Ask for consent where the law requires it (Google's UMP form), 2) init the SDK.
   useEffect(() => {
     let cancelled = false;
+    if (!gma) return; // Expo Go: no AdMob, ads stay off.
+    const { default: mobileAds, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, MaxAdContentRating } = gma;
     (async () => {
       let canRequest = true;
       try {
@@ -81,7 +78,7 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
 
   const showPrivacyOptions = useCallback(async () => {
     try {
-      await AdsConsent.showPrivacyOptionsForm();
+      await gma?.AdsConsent.showPrivacyOptionsForm();
     } catch {
       // Form not available; nothing to do.
     }
