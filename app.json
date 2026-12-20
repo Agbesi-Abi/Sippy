@@ -20,7 +20,9 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["POST_NOTIFICATIONS"],
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -43,6 +45,17 @@
           "delayAppMeasurementInit": true
         }
       ]
-    ]
+    ],
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d83fc69e-ed2b-4724-9d87-0432b943d4bc"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d83fc69e-ed2b-4724-9d87-0432b943d4bc"
+      }
+    }
   }
 }

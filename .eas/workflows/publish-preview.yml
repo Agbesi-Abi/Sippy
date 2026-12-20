@@ -1,0 +1,15 @@
+# Publishes an over-the-air update every time code is pushed to main.
+# Open it from expo.dev → sippy → Updates → branch "preview".
+name: Publish preview update
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  publish_update:
+    name: Publish update
+    type: update
+    params:
+      branch: preview
+      platform: android
