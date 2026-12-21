@@ -9,10 +9,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.yourname.sippy"
+      "bundleIdentifier": "com.ghail.sippy"
     },
     "android": {
-      "package": "com.yourname.sippy",
+      "package": "com.ghail.sippy",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#1E88E5",

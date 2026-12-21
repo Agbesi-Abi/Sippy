@@ -1,0 +1,16 @@
+# Builds a signed Android App Bundle (.aab) for Google Play.
+# Runs when code is pushed to the `release` branch.
+# Download the .aab from expo.dev → sippy → Builds.
+name: Build Play Store release
+
+on:
+  push:
+    branches: ['release']
+
+jobs:
+  build_android:
+    name: Build Android (.aab)
+    type: build
+    params:
+      platform: android
+      profile: production
